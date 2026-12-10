@@ -25,15 +25,7 @@ class AuthController extends Controller
             return redirect($user->homePath());
         }
 
-        return Inertia::render('Auth/Login', [
-            'demoAccounts' => [
-                ['label' => 'Pelanggan (Nadia Putri)', 'email' => 'nadia@email.com', 'password' => 'password123', 'role' => 'Pelanggan'],
-                ['label' => 'Admin LAFIÀ', 'email' => 'admin@lafia.id', 'password' => 'password123', 'role' => 'Admin'],
-                ['label' => 'Petugas Klinik (Putri)', 'email' => 'petugas@lafia.id', 'password' => 'password123', 'role' => 'Petugas Klinik'],
-                ['label' => 'Dokter (dr. Amara Dewi)', 'email' => 'amara@lafia.id', 'password' => 'password123', 'role' => 'Dokter'],
-                ['label' => 'Terapis (Sinta Lestari)', 'email' => 'sinta@lafia.id', 'password' => 'password123', 'role' => 'Terapis'],
-            ],
-        ]);
+        return Inertia::render('Auth/Login');
     }
 
     public function login(Request $request): RedirectResponse

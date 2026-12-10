@@ -1,6 +1,6 @@
 import { Head, Link, useForm } from '@inertiajs/react';
 
-export default function Login({ demoAccounts = [] }) {
+export default function Login() {
     const { data, setData, post, processing, errors } = useForm({
         email: '',
         password: '',
@@ -9,13 +9,6 @@ export default function Login({ demoAccounts = [] }) {
     const handleSubmit = (e) => {
         e.preventDefault();
         post('/login');
-    };
-
-    const fillDemo = (acc) => {
-        setData({
-            email: acc.email,
-            password: acc.password,
-        });
     };
 
     return (
@@ -40,7 +33,7 @@ export default function Login({ demoAccounts = [] }) {
                     </div>
 
                     <p className="auth-privacy-note">
-                        Lingkungan simulasi data sintetis — informasi kesehatan &amp; rekam pelayanan dilindungi dengan kontrol akses berbasis peran.
+                        Data kesehatan &amp; rekam pelayanan dilindungi dengan pengendalian akses berbasis peran.
                     </p>
                 </section>
 
@@ -92,26 +85,6 @@ export default function Login({ demoAccounts = [] }) {
                             <Link href="/register">Belum punya akun? Daftar</Link>
                         </div>
                         <p className="auth-helper-note">Halaman tujuan mengikuti peran akun</p>
-
-                        {demoAccounts.length > 0 && (
-                            <div className="demo-box">
-                                <div className="demo-box-title">
-                                    Isi cepat akun simulasi (kata sandi: password123):
-                                </div>
-                                <div className="demo-pills">
-                                    {demoAccounts.map((acc) => (
-                                        <button
-                                            key={acc.email}
-                                            type="button"
-                                            className="demo-pill"
-                                            onClick={() => fillDemo(acc)}
-                                        >
-                                            {acc.role}
-                                        </button>
-                                    ))}
-                                </div>
-                            </div>
-                        )}
                     </div>
                 </section>
             </div>
