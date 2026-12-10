@@ -70,8 +70,8 @@ Buka browser ke `http://127.0.0.1:8000`.
 
 ---
 
-## 4. Akun Simulasi Demo (Data Sintetis)
-Semua akun simulasi menggunakan kata sandi **`password123`** (di halaman Login tersedia tombol isi cepat untuk tiap peran):
+## 4. Akun Data Sintetis (Untuk Pengujian & Demonstrasi)
+Semua akun pada seeder menggunakan kata sandi **`password123`**:
 
 | Peran | Nama | Email | Halaman Tujuan |
 |---|---|---|---|
